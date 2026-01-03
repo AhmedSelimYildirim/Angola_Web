@@ -1,0 +1,61 @@
+@model IEnumerable<Angola_Web.Models.TuristikYer>
+
+@{
+    ViewData["Title"] = "Turistik Yerler";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-danger">🌍 Turistik Güzellikler</h2>
+        
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Create" class="btn btn-success">➕ Yeni Yer Ekle</a>
+        }
+    </div>
+
+    <ul class="list-group shadow-sm">
+        @foreach (var item in Model)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-start p-4 mb-2 border rounded">
+                
+                <div class="d-flex gap-3">
+                    @if (!string.IsNullOrEmpty(item.ResimYolu))
+                    {
+                        <img src="/img/@item.ResimYolu" alt="@item.Baslik" 
+                             class="rounded shadow-sm" 
+                             style="width: 150px; height: 100px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center rounded" 
+                             style="width: 150px; height: 100px;">
+                            Resim Yok
+                        </div>
+                    }
+
+                    <div>
+                        <h4 class="fw-bold mb-1">@item.Baslik</h4>
+                        <p class="mb-1 text-muted">@item.Aciklama</p>
+                        <small class="text-primary">📜 @item.Tarihce</small>
+                    </div>
+                </div>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <div class="d-flex flex-column gap-2">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Sil</a>
+                    </div>
+                }
+            </li>
+        }
+    </ul>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning mt-3">
+            Henüz hiç turistik yer eklenmemiş. Lütfen Admin girişi yapıp ekleyiniz.
+        </div>
+    }
+</div>

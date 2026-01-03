@@ -1,0 +1,106 @@
+﻿@model List<Angola_Web.Models.Slider>
+
+@{
+    ViewData["Title"] = "Anasayfa";
+}
+
+@if (Model != null && Model.Count > 0)
+{
+    <div id="anaSlider" class="carousel slide mb-4" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <div class="carousel-item @(i == 0 ? "active" : "")">
+                    <img src="/img/@Model[i].ResimYolu" class="d-block w-100" style="height: 400px; object-fit: cover;" alt="...">
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                        <h5>@Model[i].Baslik</h5>
+                    </div>
+                </div>
+            }
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#anaSlider" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#anaSlider" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+}
+
+<div class="container mt-4">
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item">
+            <button class="nav-link active text-danger" id="genel-tab" data-bs-toggle="tab" data-bs-target="#genel" type="button">🇦🇴 Genel Bilgi</button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link text-danger" id="tarih-tab" data-bs-toggle="tab" data-bs-target="#tarih" type="button">📜 Tarihçe</button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link text-danger" id="ekonomi-tab" data-bs-toggle="tab" data-bs-target="#ekonomi" type="button">💰 Ekonomi</button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link text-danger" id="nufus-tab" data-bs-toggle="tab" data-bs-target="#nufus" type="button">📊 Yıllara Göre Nüfus</button>
+        </li>
+    </ul>
+
+    <div class="tab-content p-4 border border-top-0 bg-light" id="myTabContent">
+        
+        <div class="tab-pane fade show active" id="genel">
+            <h4>Angola Hakkında</h4>
+            <p>Angola, Afrika kıtasının güneybatı bölümünde yer alan bir ülkedir. Başkenti Luanda'dır. Resmi dili Portekizcedir.</p>
+        </div>
+
+        <div class="tab-pane fade" id="tarih">
+            <h4>Tarihsel Süreç</h4>
+            <p>Eski bir Portekiz sömürgesi olan Angola, 1975 yılında bağımsızlığını kazanmıştır. Uzun süren bir iç savaşın ardından günümüzde hızla gelişmektedir.</p>
+        </div>
+
+        <div class="tab-pane fade" id="ekonomi">
+            <h4>Ekonomik Durum</h4>
+            <p>Angola ekonomisi büyük ölçüde petrol ve elmas ihracatına dayanır. Afrika'nın en büyük petrol üreticilerinden biridir.</p>
+        </div>
+
+        <div class="tab-pane fade" id="nufus">
+            <h4 class="text-danger mb-3">Angola Nüfus İstatistikleri</h4>
+            <p>Son üç yıla ait ülke genelindeki nüfus verileri aşağıdadır:</p>
+
+            <table class="table table-bordered table-striped w-50">
+                <thead class="bg-dark text-white">
+                    <tr>
+                        <th>Yıl</th>
+                        <th>Toplam Nüfus</th>
+                        <th>Değişim Oranı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="fw-bold">2025 (Tahmini)</td>
+                        <td>37,800,000</td>
+                        <td class="text-success fw-bold">↗ %3.1</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">2024</td>
+                        <td>36,680,000</td>
+                        <td class="text-success fw-bold">↗ %3.2</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">2023</td>
+                        <td>35,580,000</td>
+                        <td class="text-success fw-bold">↗ %3.3</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <hr />
+            
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="alert alert-warning">
+                    <strong>Yönetici Paneli:</strong> Şehir bazlı detaylı nüfus verilerini düzenlemek için:
+                    <a href="/Sehirler" class="btn btn-sm btn-danger ms-2">Şehir Verilerini Yönet</a>
+                </div>
+            }
+        </div>
+
+    </div>
+</div>

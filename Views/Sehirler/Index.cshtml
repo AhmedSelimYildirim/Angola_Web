@@ -1,0 +1,44 @@
+@model IEnumerable<Angola_Web.Models.Sehir>
+
+@{
+    ViewData["Title"] = "Şehirler";
+}
+
+<div class="container mt-5">
+    <h2 class="text-danger">🏙 Angola'nın Önemli Şehirleri</h2>
+    
+    @if (User.IsInRole("Admin"))
+    {
+        <p>
+            <a asp-action="Create" class="btn btn-success">➕ Yeni Şehir Ekle</a>
+        </p>
+    }
+
+    <table class="table table-hover table-bordered shadow-sm">
+        <thead style="background-color: #CC092F; color: white;">
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Ad)</th>
+                <th>@Html.DisplayNameFor(model => model.Nufus)</th>
+                <th>@Html.DisplayNameFor(model => model.Yil)</th> @if (User.IsInRole("Admin"))
+                {
+                    <th>Yönetici İşlemleri</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td class="fw-bold">@Html.DisplayFor(modelItem => item.Ad)</td>
+                <td>@Html.DisplayFor(modelItem => item.Nufus)</td>
+                <td>@Html.DisplayFor(modelItem => item.Yil)</td> @if (User.IsInRole("Admin"))
+                {
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Düzenle</a> 
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Sil</a>
+                    </td>
+                }
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
